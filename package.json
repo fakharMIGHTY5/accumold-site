@@ -1,0 +1,9 @@
+{
+  "name": "accumold-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static site. This file exists so Vercel builds the serverless function in api/ and pins the Node version it asked for. Without it Vercel treats the project as static only and /api/lead 404s.",
+  "engines": {
+    "node": "26.x"
+  }
+}
