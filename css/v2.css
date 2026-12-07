@@ -1280,3 +1280,69 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 .soon-field input:focus{ outline:none; border-color:var(--blue); box-shadow:0 0 0 4px rgba(5,114,233,.12); }
 .soon-form .form-note{ margin-top:16px; }
 
+
+/* ============================================================
+   HERO STORE BADGES  (added 12.1.26, Lynn's request)
+   The two store icons sit in the hero itself, above the fold.
+   "See how it works" drops to a second row so the badges are
+   the only thing at eye level.
+   ============================================================ */
+.hero .t1{ margin:0 auto 30px; }
+.hero-stores{ position:relative; z-index:3; }
+/* .hero-in kills pointer events so the scanner canvas behind it stays
+   draggable. Anything clickable in there has to opt back in. */
+.hero-in .store{ pointer-events:auto; }
+.hero-alt{ margin-top:16px; }
+.hero-alt .b{ height:50px; padding:0 26px; font-size:.95rem; }
+@media(max-width:560px){
+  .hero-stores{ flex-direction:column; align-items:center; gap:10px; }
+  .hero-stores .store{ width:min(280px,100%); justify-content:center; }
+}
+
+/* ============================================================
+   SPEAKER KIT
+   ============================================================ */
+/* The about-page portrait is a wide environmental shot; this one is a
+   studio headshot in portrait, so it needs its own crop. */
+.kit-hero .jsplit-img img{ object-position:50% 26%; }
+
+.kit{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:clamp(16px,1.6vw,22px); text-align:left;
+}
+.kit-item{
+  display:flex; flex-direction:column; position:relative;
+  padding:clamp(24px,2.4vw,30px);
+  border:1px solid var(--line); border-radius:20px; background:var(--white);
+  transition:border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.kit-item:hover{
+  border-color:var(--blue); transform:translateY(-3px);
+  box-shadow:0 18px 40px -26px rgba(10,16,32,.35);
+}
+.kit-type{
+  display:inline-block; align-self:flex-start;
+  padding:5px 10px; border-radius:6px;
+  background:var(--blue-pale); color:var(--blue);
+  margin-bottom:clamp(26px,3.4vh,40px);
+}
+.kit-item h3{
+  font-family:var(--fd); font-size:1.18rem; font-weight:700; letter-spacing:-.025em;
+  line-height:1.18; margin:0 0 10px;
+}
+.kit-item p{ margin:0 0 22px; font-size:.92rem; line-height:1.6; color:var(--ink-2); }
+.kit-go{
+  margin-top:auto; display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--fm); font-size:.66rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-3); transition:color .3s;
+}
+/* Down-arrow drawn in borders, so it inherits colour with no extra asset. */
+.kit-go i{
+  width:7px; height:7px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translate(-1px,-1px); transition:transform .3s var(--ease);
+}
+.kit-item:hover .kit-go{ color:var(--blue); }
+.kit-item:hover .kit-go i{ transform:rotate(45deg) translate(1px,1px); }
+
+@media(max-width:1000px){ .kit{ grid-template-columns:1fr 1fr; } }
+@media(max-width:600px){ .kit{ grid-template-columns:1fr; } }

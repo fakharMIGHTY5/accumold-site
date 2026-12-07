@@ -150,7 +150,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=137">
+<link rel="stylesheet" href="css/v2.css?v=138">
 <script>
 /* Set before the loader can paint, so a repeat page hides it with no flash.
    sessionStorage, not localStorage: once per visit, and a person coming back
@@ -250,8 +250,22 @@ setTimeout(function(){ var l = document.getElementById('load'); if (l) l.remove(
     <h1 class="d1">Photo in.<br><em>Report out.</em></h1>
     <p class="hero-lead">Turn your smartphone into a visual mold detector.</p>
     <p class="t1">A free app that turns a phone photo into an instant mold risk report.</p>
-    <div class="row mid">
-      <a class="b" href="#get">Download free</a>
+
+    <!-- The store badges sit above the fold on purpose (Lynn, 12.1.26): the
+         two icons say "get the app" faster than any button copy can, and
+         nobody should have to scroll to find out where to download. -->
+    <div class="stores hero-stores">
+      <a class="store" href="https://apps.apple.com/us/app/accumold-ai-mold-detector/id6756345105" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.2 1.2-2.4 1.2-2.5 0 0-2.4-.9-2.4-3.7ZM14.2 5.6c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 0 2.1-.5 2.7-1.3Z"/></svg>
+        <div><span>Download on the</span><strong>App Store</strong></div>
+      </a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.accumold.ai" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.5v16.4c0 .7.2 1.2.5 1.5l.1.1 9.2-9.2v-.2L3.6 2.3ZM16 15.3l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.6 0 2.2l-3.7 1.9ZM15.9 15.4 12.8 12.3 3.6 21.5c.3.4.9.4 1.5.1l10.8-6.2M15.9 8.6 5.1 2.4c-.6-.4-1.2-.3-1.5.1l9.2 9.2 3.1-3.1Z"/></svg>
+        <div><span>Get it on</span><strong>Google Play</strong></div>
+      </a>
+    </div>
+
+    <div class="row mid hero-alt">
       <a class="b b-ghost" href="#how">See how it works</a>
     </div>
   </div>
@@ -684,6 +698,6 @@ setTimeout(function(){ var l = document.getElementById('load'); if (l) l.remove(
   </div>
 </footer>
 
-<script src="js/v2.js?v=137"></script>
+<script src="js/v2.js?v=138"></script>
 </body>
 </html>
