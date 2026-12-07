@@ -104,7 +104,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=135">
+<link rel="stylesheet" href="css/v2.css?v=136">
 <script>
 /* Set before the loader can paint, so a repeat page hides it with no flash.
    sessionStorage, not localStorage: once per visit, and a person coming back
@@ -191,6 +191,7 @@ setTimeout(function(){ var l = document.getElementById('load'); if (l) l.remove(
       <h1 class="d2">Tell us how we can help you.</h1>
     </div>
     <form class="form" data-capture data-r data-d="1"
+          data-endpoint="/api/lead"
           data-email="joshkent@accumold.app">
       <div class="f-row">
         <label>Name<input type="text" name="name" required placeholder="Your name"></label>
@@ -198,6 +199,10 @@ setTimeout(function(){ var l = document.getElementById('load'); if (l) l.remove(
       </div>
       <label>Phone (optional)<input type="tel" name="phone" placeholder="(555) 000 0000"></label>
       <label>Message<textarea name="detail" rows="4"></textarea></label>
+
+      <!-- A decoy. No human ever sees it, so anything that fills it in is a
+           bot and the server drops the submission without saying so. -->
+      <input type="text" name="honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
       <button class="b" type="submit">Send</button>
     </form>
@@ -248,6 +253,6 @@ setTimeout(function(){ var l = document.getElementById('load'); if (l) l.remove(
   </div>
 </footer>
 
-<script src="js/v2.js?v=135"></script>
+<script src="js/v2.js?v=136"></script>
 </body>
 </html>

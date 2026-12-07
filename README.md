@@ -52,7 +52,7 @@ for p in glob.glob('*.html'):
 
 | Where | What it does |
 |---|---|
-| Home hero | A live thermal analysis. The photo is scored per pixel for moisture/growth signal and re-coloured through the same ironbow ramp as a real thermal camera, revealed under a scan line you can drag. Detection reticles light up as the line passes them. |
+| Home hero | A live thermal analysis. The photo is scored per pixel for moisture/growth signal and re-colored through the same ironbow ramp as a real thermal camera, revealed under a scan line you can drag. Detection reticles light up as the line passes them. |
 | Home, four-step rail | The phone runs the actual flow — viewfinder, capture, analysis, report — driven by scroll position. The app UI is real HTML, not screenshots, so it animates. |
 | Home, whole house | The cutaway house from the MMP commercial, with a scroll-driven sweep and per-room risk hotspots. |
 | How it works, detection lab | A movable lens over real annotated inspection photographs. Inside the lens is the assessment layer; outside is the plain photo. |
@@ -80,6 +80,6 @@ for p in glob.glob('*.html'):
 - Every page has a canonical URL, Open Graph and Twitter card tags, and JSON-LD structured data (Organization, WebSite, MobileApplication, Person, VideoObject, Service with prices, BreadcrumbList). **If a price, the founder bio or a social link changes, update the JSON-LD in the page `<head>` too**, or search engines will show stale facts.
 - Internal links use clean URLs (`about`, not `about.html`) to match `cleanUrls` in `vercel.json`. `serve.py` maps them locally; opening files with `file://` no longer follows internal links.
 - `speaker-kit` is `noindex` and out of the sitemap while it says "Coming soon". Remove both when the page has content.
-- `llms.txt` summarises the site for AI assistants. Google ignores it; other AI tools may use it. Keep its facts in step with the pages.
+- `llms.txt` summarizes the site for AI assistants. Google ignores it; other AI tools may use it. Keep its facts in step with the pages.
 - `sitemap.xml`: bump `<lastmod>` on any page you materially change.
 - Social share image: `assets/og/accumold-og.jpg` (1200×630).

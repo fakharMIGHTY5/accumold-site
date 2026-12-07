@@ -271,7 +271,7 @@
   });
 
   /* =========================================================
-     3. Nav picks up the colour of whatever is behind it
+     3. Nav picks up the color of whatever is behind it
      ========================================================= */
   const nav = $('.nav');
   const links = $('.links');
@@ -555,7 +555,7 @@
         ].filter((l) => l !== null).join('\n');
         say('ok', '<strong>Opening your email app.</strong> If nothing happens, write to' + mailLink + '.');
         location.href = 'mailto:' + mail
-          + '?subject=' + encodeURIComponent('Enquiry from accumold.app')
+          + '?subject=' + encodeURIComponent('Inquiry from accumold.app')
           + '&body=' + encodeURIComponent(body);
         return;
       }
@@ -565,16 +565,27 @@
       btn.textContent = 'Sending…';
       say('', '');
 
+      // JSON rather than FormData: the intake function reads a JSON body,
+      // and the honeypot travels with it so the server can drop bots.
+      const payload = {};
+      $$('input, textarea', f).forEach((el) => { if (el.name) payload[el.name] = el.value; });
+
       try {
         const res = await fetch(url, {
           method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: new FormData(f)
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error(res.status);
+        let out = null;
+        try { out = await res.json(); } catch (e) { /* no body is fine on a 2xx */ }
+        if (!res.ok || (out && out.ok === false)) {
+          throw new Error((out && out.error) || ('HTTP ' + res.status));
+        }
         $$('label, button', f).forEach((el) => { el.style.display = 'none'; });
         say('ok', '<strong>Thanks, that\'s with us.</strong> We\'ll come back to you shortly.');
       } catch (err) {
+        // Keep what they typed and give them a route that works, rather
+        // than losing the message to a delivery problem they cannot see.
         btn.disabled = false;
         btn.textContent = label;
         say('err', 'That did not send. Please try again, or email us' + (mail ? ' at' + mailLink : '') + '.');
@@ -702,7 +713,7 @@
       ['Everything starts here.', 'The app does three things, and the dashboard is the way into each of them. Tap one.'],
       ['Answer five quick questions.', 'What you can see about the surface, weighed alongside the photo.'],
       ['Take the photo.', 'Point the camera at the concern, eight to twelve inches out. Tap the shutter.'],
-      ['It reads the surface.', 'AccuMold analyses what you photographed against the conditions where you are.'],
+      ['It reads the surface.', 'AccuMold analyzes what you photographed against the conditions where you are.'],
       ['Get your report.', 'A clear result in plain English, and the two things you can do about it.'],
       ['Talk to a certified mold expert.', 'A live video consultation, a plan for what to do next, and your questions answered.'],
       ['Pick your length.', 'One flat price for the time you book, paid once, up front.'],
