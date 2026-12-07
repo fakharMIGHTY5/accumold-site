@@ -492,7 +492,12 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   flex-direction:row; align-items:center; gap:11px; text-transform:none;
   letter-spacing:normal; font-family:var(--f); font-size:.94rem; color:var(--ink-2);
 }
-.form .check input{ width:19px; height:19px; accent-color:var(--blue); }
+.form .check input{ width:19px; height:19px; flex:none; accent-color:var(--blue); }
+/* The label rule above dims every label on the blue panel, which is right
+   for a field name sitting over an input and wrong for a sentence someone
+   has to read and agree to. */
+.blue .form label.check{ color:rgba(255,255,255,.92); }
+.blue .form .check input{ accent-color:#fff; }
 .form .b{ align-self:flex-start; margin-top:6px; }
 .form-note{ margin:0; }
 /* on a blue field the inputs keep their white fill; only the labels around

@@ -551,6 +551,7 @@
           'Name: '  + v('name'),
           'Email: ' + v('email'),
           v('phone') ? 'Phone: ' + v('phone') : '',
+          f.elements.consent && f.elements.consent.checked ? 'Consent to contact: Yes' : '',
           '', v('detail')
         ].filter((l) => l !== null).join('\n');
         say('ok', '<strong>Opening your email app.</strong> If nothing happens, write to' + mailLink + '.');
@@ -568,7 +569,12 @@
       // JSON rather than FormData: the intake function reads a JSON body,
       // and the honeypot travels with it so the server can drop bots.
       const payload = {};
-      $$('input, textarea', f).forEach((el) => { if (el.name) payload[el.name] = el.value; });
+      $$('input, textarea', f).forEach((el) => {
+        if (!el.name) return;
+        payload[el.name] = (el.type === 'checkbox' || el.type === 'radio')
+          ? (el.checked ? (el.value || 'Yes') : '')
+          : el.value;
+      });
 
       try {
         const res = await fetch(url, {

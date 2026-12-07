@@ -24,7 +24,7 @@
  * the page tell the visitor to email instead of pretending.
  */
 
-const ORDER = ['name', 'email', 'phone', 'detail', 'page', 'received'];
+const ORDER = ['name', 'email', 'phone', 'consent', 'detail', 'page', 'received'];
 
 function clean(body) {
   const out = {};
@@ -38,6 +38,7 @@ function clean(body) {
 
 function label(k) {
   if (k === 'detail') return 'Message';
+  if (k === 'consent') return 'Consent to contact';
   return k.charAt(0).toUpperCase() + k.slice(1).replace(/[-_]/g, ' ');
 }
 

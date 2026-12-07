@@ -104,7 +104,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/v2.css?v=136">
+<link rel="stylesheet" href="css/v2.css?v=137">
 <script>
 /* Set before the loader can paint, so a repeat page hides it with no flash.
    sessionStorage, not localStorage: once per visit, and a person coming back
@@ -204,6 +204,11 @@ setTimeout(function(){ var l = document.getElementById('load'); if (l) l.remove(
            bot and the server drops the submission without saying so. -->
       <input type="text" name="honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
+      <label class="check">
+        <input type="checkbox" name="consent" value="Yes" required>
+        <span>I agree that AccuMold can contact me about this message.</span>
+      </label>
+
       <button class="b" type="submit">Send</button>
     </form>
   </div>
@@ -253,6 +258,6 @@ setTimeout(function(){ var l = document.getElementById('load'); if (l) l.remove(
   </div>
 </footer>
 
-<script src="js/v2.js?v=136"></script>
+<script src="js/v2.js?v=137"></script>
 </body>
 </html>
