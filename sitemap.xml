@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://accumold.app/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://accumold.app/consultations</loc>
@@ -19,5 +19,21 @@
   <url>
     <loc>https://accumold.app/speaker-kit</loc>
     <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://accumold.app/guides</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://accumold.app/mold-vs-mildew</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://accumold.app/how-fast-does-mold-grow</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://accumold.app/mold-in-a-rental</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
