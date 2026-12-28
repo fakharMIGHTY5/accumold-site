@@ -1346,3 +1346,78 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
 
 @media(max-width:1000px){ .kit{ grid-template-columns:1fr 1fr; } }
 @media(max-width:600px){ .kit{ grid-template-columns:1fr; } }
+
+/* ------------------------------------------------------------------
+   Guides. Long-form informational pages added December 2026 under the
+   Mighty Five landing page brief. The FAQ is plain visible markup
+   rather than the .acc accordion, because these pages have to read
+   with JavaScript switched off and because the FAQ schema wording has
+   to match the visible wording exactly.
+   ------------------------------------------------------------------ */
+.gcrumb{
+  display:block; margin-bottom:22px; font-size:.82rem; color:var(--ink-3);
+  letter-spacing:.01em;
+}
+.gcrumb a{ color:var(--ink-2); text-decoration:none; }
+.gcrumb a:hover{ color:var(--blue); text-decoration:underline; }
+
+.gmeta{
+  margin-top:22px; font-size:.8rem; color:var(--ink-3);
+  letter-spacing:.02em;
+}
+
+.guide{ color:var(--ink-2); }
+.guide h2{
+  margin:40px 0 14px; font-family:var(--fd); font-weight:700;
+  font-size:clamp(1.3rem,2.4vw,1.65rem); line-height:1.25; color:var(--ink);
+}
+.guide h2:first-child{ margin-top:0; }
+.guide h3{
+  margin:26px 0 8px; font-size:1.05rem; font-weight:700; color:var(--ink);
+  line-height:1.4;
+}
+.guide p{ margin:0 0 16px; font-size:1rem; line-height:1.72; }
+.guide ul{ margin:0 0 20px; padding-left:22px; }
+.guide li{ margin-bottom:10px; font-size:1rem; line-height:1.66; }
+.guide strong{ color:var(--ink); font-weight:600; }
+.guide a{ color:var(--blue); font-weight:600; }
+.guide a:hover{ text-decoration:underline; }
+
+.guide table{
+  width:100%; border-collapse:collapse; margin:0 0 26px;
+  font-size:.95rem; line-height:1.55;
+}
+.guide caption{
+  caption-side:top; text-align:left; margin-bottom:10px;
+  font-size:.78rem; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.guide th, .guide td{
+  border:1px solid var(--line); padding:11px 13px; text-align:left;
+  vertical-align:top;
+}
+.guide thead th{
+  background:var(--blue-pale); color:var(--ink); font-weight:700;
+  font-size:.86rem;
+}
+.guide tbody th{
+  background:#F6F8FB; font-weight:600; color:var(--ink); white-space:nowrap;
+}
+@media (max-width:560px){
+  .guide table{ font-size:.86rem; }
+  .guide th, .guide td{ padding:8px 9px; }
+  .guide tbody th{ white-space:normal; }
+}
+
+.gq h3{ margin-top:24px; }
+.gq p{ margin-bottom:0; }
+
+.gmore{ display:grid; gap:12px; }
+.gmore-i{
+  display:block; padding:17px 19px; border-radius:14px;
+  background:#fff; border:1px solid var(--line); text-decoration:none;
+  transition:border-color .2s var(--ease), transform .2s var(--ease);
+}
+.gmore-i:hover{ border-color:var(--blue); transform:translateY(-2px); }
+.gmore-i b{ display:block; color:var(--ink); font-size:1rem; margin-bottom:4px; }
+.gmore-i span{ display:block; color:var(--ink-2); font-size:.9rem; line-height:1.55; }
